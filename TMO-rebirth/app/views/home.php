@@ -1,7 +1,17 @@
 <?php
 session_start();
+require_once __DIR__ . '/../../config/conexionDB.php';
+require_once __DIR__ . '/../models/Manga.php';
 
 $usuarioNombre = $_SESSION['usuario_nombre'] ?? null;
+$mangas = [];
+$homeError = '';
+
+try {
+    $mangas = Manga::obtenerTodos($conn);
+} catch (RuntimeException $exception) {
+    $homeError = $exception->getMessage();
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -53,86 +63,20 @@ $usuarioNombre = $_SESSION['usuario_nombre'] ?? null;
 
         <div class="grid">
 
-            <a href="/TMO-rebirth/app/views/manga_detail.php">
-                <article class="card">
-                    <img src="/TMO-rebirth/public/images/mangas/1.jpg" alt="">
-                    <h3>Attack On Titan</h3>
-                </article>
-            </a>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/2.jpg" alt="">
-                <h3>Berserk</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/3.jpg" alt="">
-                <h3>Blame</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/4.jpg" alt="">
-                <h3>Delicious In Dungeon </h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/5.jpg" alt="">
-                <h3>Fire Force</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/6.jpg" alt="">
-                <h3>Frieren: Beyond Journey's End</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/7.jpg" alt="">
-                <h3>Homunculus</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/8.jpg" alt="">
-                <h3>Land Of The Lustrous</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/9.jpg" alt="">
-                <h3>One Piece</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/10.jpg" alt="">
-                <h3>Oshi No Ko</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/11.jpg" alt="">
-                <h3>To Your Eternity</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/12.jpg" alt="">
-                <h3>Tokyo Ghoul</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/13.jpg" alt="">
-                <h3>Vagabond</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/14.jpg" alt="">
-                <h3>Vinland Saga</h3>
-            </article>
-
-            <article class="card">
-                <img src="/TMO-rebirth/public/images/mangas/15.jpg" alt="">
-                <h3>Witch Hat Atelier</h3>
-            </article>
+            <?php foreach ($mangas as $manga): ?>
+                <a href="/TMO-rebirth/app/views/manga_detail.php?id=<?php echo (int) $manga['idManga']; ?>">
+                    <article class="card">
+                        <img src="<?php echo htmlspecialchars(Manga::obtenerRutaPortadaWeb($manga['rutaPortada']), ENT_QUOTES, 'UTF-8'); ?>" alt="">
+                        <h3><?php echo htmlspecialchars($manga['nombre'], ENT_QUOTES, 'UTF-8'); ?></h3>
+                    </article>
+                </a>
+            <?php endforeach; ?>
            
         </div>
 
-        <p class="no-results" id="noResults">No se encontraron mangas.</p>
+        <p class="no-results" id="noResults" <?php echo empty($mangas) || $homeError !== '' ? 'style="display: block;"' : ''; ?>>
+            <?php echo $homeError !== '' ? htmlspecialchars($homeError, ENT_QUOTES, 'UTF-8') : 'No se encontraron mangas.'; ?>
+        </p>
     </section>
 </main>
 
