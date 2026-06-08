@@ -1,0 +1,101 @@
+/* ===== INFO MANGA ===== */
+.manga-info {
+    display: flex;
+    gap: 20px;
+    background-color: #0f172a;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.manga-info h2 {
+    margin-bottom: 12px;
+}
+
+.manga-info p {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+/* ===== CAPITULOS ===== */
+.chapters {
+    margin-top: 30px;
+    background-color: #1f2937;
+    border-radius: 10px;
+    overflow: hidden; /* 🔥 clave */
+}
+
+.chapters h3 {
+    padding: 15px 20px;
+    margin: 0;
+}
+
+/* CONTENEDOR */
+.chapters-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ITEM */
+.chapter-item {
+    display: grid;
+    grid-template-columns: 40px 1fr 120px;
+
+    align-items: center;
+    padding: 14px 20px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    cursor: pointer;
+    transition: 0.2s;
+
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* hover */
+.chapter-item:hover {
+    background-color: #0f172a;
+}
+
+/* texto */
+.chapter-num {
+    color: var(--text-muted);
+}
+
+.chapter-title {
+    font-weight: 500;
+}
+
+.chapter-date {
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    height: 70px;            /* altura fija */
+    display: flex;
+    align-items: center;     /* centra vertical */
+}
+
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;       /* centra el bloque */
+    padding-left: 20px;   /* 👈 separación izquierda */
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px; /* un poco más grande */
+    color: var(--accent);
+}
+
+.logo img {
+    height: 100%;       /* ocupa el alto del header */
+    max-height: 110px;   /* límite para que no se desborde */
+}
